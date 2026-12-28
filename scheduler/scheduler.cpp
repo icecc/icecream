@@ -2387,6 +2387,9 @@ int main(int argc, char *argv[])
             pfd.fd = text_fd;
             pfd.events = POLLIN;
             pollfds.push_back( pfd );
+        } else {
+            // Wake up in time to listen again, there might be no other activity.
+            timeout = min(timeout, 1);
         }
 
         pfd.fd = broad_fd;
