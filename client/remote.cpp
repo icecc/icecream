@@ -518,6 +518,13 @@ static int build_remote_int(CompileJob &job, UseCSMsg *usecs, MsgChannel *local_
             job.appendFlag( job.language() == CompileJob::Lang_OBJC ? "objective-c" : "objective-c++", Arg_Remote );
         }
 
+        // Clang warns about the line markers in the preprocessed source with e.g. -Wpedantic.
+        // -Wno-unknown-warning-option is for older versions, which don't know -Wno-gnu-line-marker.
+        if (compiler_is_clang(job)) {
+            job.appendFlag( "-Wno-unknown-warning-option", Arg_Remote );
+            job.appendFlag( "-Wno-gnu-line-marker", Arg_Remote );
+        }
+
         if (!dcc_lock_host()) {
             log_error() << "can't lock for local cpp" << endl;
             return EXIT_DISTCC_FAILED;
