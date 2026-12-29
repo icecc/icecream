@@ -751,7 +751,8 @@ run_ice()
     local remove_debug_info="s/\(Length\|DW_AT_\(GNU_dwo_\(id\|name\)\|comp_dir\|producer\|linkage_name\|name\)\).*/\1/g"
     local remove_debug_pubnames="/^\s*Offset\s*Name/,/^\s*$/s/\s*[A-Fa-f0-9]*\s*//"
     local remove_size_of_area="s/\(Size of area in.*section:\)\s*[0-9]*/\1/g"
-    local remove_dwo_absolute_path="s#\(DW_AT_dwo_name.*: \)/.*/\(results/`basename $output .o`\.dwo\)#\1\2#g"
+    # The daemon passes a relative output path, so both the path and its offset in the string table may differ.
+    local remove_dwo_absolute_path="s#\(DW_AT_dwo_name *: \).*[ /]\(results/`basename $output .o`\.dwo\)#\1\2#g"
     local remove_content_headers="/Contents of the .* section (loaded from .*):/d"
     local remove_raw_dump_headers="/Raw dump of debug contents of section .* (loaded from .*):/d"
     local remove_split_elf_notice="/Found separate debug object file:/d"
@@ -1546,7 +1547,8 @@ debug_test()
     local remove_offset_number="s/<[A-Fa-f0-9]*>/<>/g"
     local remove_size_of_area="s/\(Size of area in.*section:\)\s*[0-9]*/\1/g"
     local remove_debug_pubnames="/^\s*Offset\s*Name/,/^\s*$/s/\s*[A-Fa-f0-9]*\s*//"
-    local remove_dwo_absolute_path="s#\(DW_AT_dwo_name.*: \)/.*/\(results/debug\.dwo\)#\1\2#g"
+    # The daemon passes a relative output path, so both the path and its offset in the string table may differ.
+    local remove_dwo_absolute_path="s#\(DW_AT_dwo_name *: \).*[ /]\(results/debug\.dwo\)#\1\2#g"
     local remove_content_headers="/Contents of the .* section (loaded from .*):/d"
     local remove_raw_dump_headers="/Raw dump of debug contents of section .* (loaded from .*):/d"
     local remove_split_elf_notice="/Found separate debug object file:/d"
